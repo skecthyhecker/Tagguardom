@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Order confirmed — TagGuard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div></div>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">TAG<b>GUARD</b></a>
+      <nav class="nav-links">
+        <a href="shop.html">Shop</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="wrap">
+        <div class="confirm-box cart-panel" id="confirm-root">
+          <div class="skeleton" style="height:72px;width:72px;border-radius:50%;margin:0 auto 1.5rem"></div>
+          <div class="skeleton" style="height:32px;width:60%;margin:0 auto 1rem"></div>
+          <div class="skeleton" style="height:80px;width:100%"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const orderId = params.get('id');
+    const offline = params.get('offline') === '1';
+
+    async function load() {
+      const root = document.getElementById('confirm-root');
+      if (!orderId) {
+        root.innerHTML = `<div class="empty"><h3>No order specified</h3><a class="btn" href="shop.html">Shop</a></div>`;
+        return;
+      }
+
+      let order = null;
+      if (offline) {
+        try {
+          order = JSON.parse(sessionStorage.getItem('tg_last_order') || 'null');
+        } catch {}
+      } else {
+        try {
+          const res = await fetch(window.TG_CONFIG.API_BASE + '/orders/' + encodeURIComponent(orderId));
+          if (res.ok) {
+            const data = await res.json();
+            order = data.order;
+          }
+        } catch {}
+      }
+
+      if (!order) {
+        // Still show success shell with id
+        order = { id: orderId, status: 'confirmed', total: null, items: [] };
+      }
+
+      root.innerHTML = `
+        <div class="confirm-icon">✓</div>
+        <h1>Order confirmed</h1>
+        <p class="sub" style="margin:0.75rem auto 1.5rem">Thank you. Your TagGuard order is on its way into our fulfilment queue.</p>
+        <div style="background:rgba(255,255,255,0.04);border-radius:12px;padding:1rem;text-align:left;font-size:0.95rem">
+          <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem"><span style="color:var(--tg-muted)">Order ID</span><strong style="font-family:var(--font-mono)">${order.id}</strong></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem"><span style="color:var(--tg-muted)">Status</span><span>${order.status || 'confirmed'}</span></div>
+          ${order.total != null ? `<div style="display:flex;justify-content:space-between"><span style="color:var(--tg-muted)">Total</span><strong>${window.formatPrice(order.total)}</strong></div>` : ''}
+          ${order.offline ? `<p style="margin-top:0.75rem;font-size:0.8rem;color:var(--tg-slate)">Saved locally (API was offline). Sync when backend is available.</p>` : ''}
+        </div>
+        ${order.items && order.items.length ? `
+          <div style="margin-top:1.25rem;text-align:left">
+            <h3 style="font-size:1rem">Items</h3>
+            ${order.items.map(i => `<div style="display:flex;justify-content:space-between;padding:0.4rem 0;border-bottom:1px solid var(--tg-border);font-size:0.9rem"><span>${i.name} × ${i.quantity}</span><span>${window.formatPrice(i.price * i.quantity)}</span></div>`).join('')}
+          </div>
+        ` : ''}
+        <div style="display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:center;margin-top:2rem">
+          <a class="btn" href="shop.html">Continue shopping</a>
+          <a class="btn o" href="index.html">Back to home</a>
+        </div>
+      `;
+    }
+
+    document.addEventListener('DOMContentLoaded', load);
+  </script>
+</body>
+</html>

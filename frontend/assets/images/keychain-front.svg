@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#0b162c"/>
+  <circle cx="200" cy="210" r="120" fill="#0f1c33" stroke="#14b8a6" stroke-width="8"/>
+  <circle cx="200" cy="210" r="95" fill="#112244"/>
+  <text x="200" y="200" text-anchor="middle" fill="#fff" font-family="system-ui" font-size="20" font-weight="700">TagGuard</text>
+  <text x="200" y="228" text-anchor="middle" fill="#2dd4bf" font-family="system-ui" font-size="12">NFC + QR</text>
+  <circle cx="200" cy="70" r="18" fill="none" stroke="#cbd5e1" stroke-width="6"/>
+</svg>

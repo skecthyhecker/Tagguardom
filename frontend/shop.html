@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Shop — TagGuard</title>
+  <meta name="description" content="Buy TagGuard NFC + QR smart tags, student packs and travel kits.">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div></div>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">TAG<b>GUARD</b></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html#how">How it works</a>
+        <a href="shop.html" class="active">Shop</a>
+        <a href="index.html#team">Team</a>
+        <a href="index.html#ask">The Ask</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-btn" aria-label="Cart">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M6 6L5 3H2"/></svg>
+          <span class="cart-count" data-cart-count style="display:none">0</span>
+        </a>
+        <button class="nav-toggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap page-hero">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a> · Shop
+      </nav>
+      <h1>Shop TagGuard</h1>
+      <p class="sub">Battery-free NFC + QR tags and packs. Free shipping on orders ₹499+.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1rem" id="filters">
+        <button class="btn sm o filter-btn active" data-cat="">All</button>
+        <button class="btn sm o filter-btn" data-cat="packs">Packs</button>
+        <button class="btn sm o filter-btn" data-cat="keychains">Keychains</button>
+        <button class="btn sm o filter-btn" data-cat="stickers">Stickers</button>
+        <button class="btn sm o filter-btn" data-cat="luggage">Luggage</button>
+        <button class="btn sm o filter-btn" data-cat="subscription">Pro plan</button>
+      </div>
+    </div>
+
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <div class="grid grid-3" id="product-grid">
+          <div class="card skeleton" style="height:320px"></div>
+          <div class="card skeleton" style="height:320px"></div>
+          <div class="card skeleton" style="height:320px"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>© 2026 TagGuard</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="cart.html">Cart</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="cb">
+    <div id="cbw"><header>TagGuard Assistant</header><div id="cbm"></div>
+      <form id="cbf" onsubmit="return false"><input id="cbi" placeholder="Ask anything…" autocomplete="off"><button id="cbs" type="button">Send</button></form>
+    </div>
+    <button id="cbt" aria-label="Chat">💬</button>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/products.js"></script>
+  <script>
+    let allProducts = [];
+
+    function bindAddButtons(root) {
+      root.querySelectorAll('[data-add]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          window.TGCart.add({
+            productId: btn.dataset.id,
+            variantId: btn.dataset.variant,
+            name: btn.dataset.name,
+            price: btn.dataset.price,
+            image: btn.dataset.image
+          });
+          window.TGToast('Added to cart', 'success');
+        });
+      });
+    }
+
+    function render(list) {
+      const grid = document.getElementById('product-grid');
+      if (!list.length) {
+        grid.innerHTML = '<div class="empty"><h3>No products in this category</h3><p>Try another filter.</p></div>';
+        return;
+      }
+      grid.innerHTML = list.map(p => window.TGProducts.renderCard(p)).join('');
+      bindAddButtons(grid);
+      // trigger reveals
+      grid.querySelectorAll('.reveal').forEach(el => {
+        requestAnimationFrame(() => el.classList.add('in'));
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        allProducts = await window.TGProducts.list();
+        render(allProducts);
+      } catch (e) {
+        document.getElementById('product-grid').innerHTML =
+          '<div class="empty"><h3>Could not load catalog</h3><p>Start the backend API (port 4000) or check the network.</p></div>';
+      }
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const cat = btn.dataset.cat;
+          render(cat ? allProducts.filter(p => p.category === cat) : allProducts);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

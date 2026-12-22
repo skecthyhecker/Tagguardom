@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TagGuard — Privacy-First Lost-and-Found Smart Tags</title>
+  <meta name="description" content="Battery-free NFC + QR smart tags that help strangers return your lost keys, bags and gear — without revealing your phone number. From ₹249.">
+  <meta property="og:title" content="TagGuard — Privacy-First Lost-and-Found">
+  <meta property="og:description" content="Dual-tech NFC + QR tags. Zero battery. Masked recovery. Built for India.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b162c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+  </div>
+
+  <header class="nav" role="banner">
+    <div class="nav-inner">
+      <a href="index.html" class="logo" aria-label="TagGuard home">TAG<b>GUARD</b></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#problem">Problem</a>
+        <a href="#how">How it works</a>
+        <a href="#products">Products</a>
+        <a href="shop.html">Shop</a>
+        <a href="#market">Market</a>
+        <a href="#team">Team</a>
+        <a href="#ask" class="cta">The Ask</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-btn" aria-label="Cart">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M6 6L5 3H2"/></svg>
+          <span class="cart-count" data-cart-count style="display:none">0</span>
+        </a>
+        <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="section hero wrap" id="hero">
+      <div>
+        <span class="tag reveal">Shark Tank AFGJI · Pitch</span>
+        <h1 class="reveal">The battery-free, <em>privacy-first</em> lost-and-found network.</h1>
+        <p class="sub reveal">Dual-tech NFC + QR smart tags that help strangers return your lost keys, helmets, bottles and bags in seconds — without ever revealing your phone number or home address.</p>
+        <div class="reveal" style="display:flex;flex-wrap:wrap;gap:0.75rem">
+          <a class="btn" href="shop.html">Shop packs</a>
+          <a class="btn o" href="#how">See how it works</a>
+        </div>
+      </div>
+      <div class="hero-stage reveal">
+        <model-viewer
+          id="mv"
+          alt="TagGuard epoxy NFC keychain"
+          auto-rotate
+          camera-controls
+          interaction-prompt="none"
+          shadow-intensity="1"
+          exposure="1.15"
+          style="width:100%;height:100%"
+        ></model-viewer>
+        <span class="chip" style="top:10%;left:8%">🔒 Number never shown</span>
+        <span class="chip" style="top:48%;right:6%">📍 Live GPS pin</span>
+        <span class="chip" style="bottom:10%;left:12%">🔋 Zero battery</span>
+      </div>
+    </section>
+
+    <div class="mq" aria-hidden="true">
+      <div class="mq-track">
+        <span>🔑 Keys</span><span>🪖 Helmets</span><span>🍶 Bottles</span><span>🎒 Backpacks</span>
+        <span>💻 Laptops</span><span>🧳 Luggage</span><span>🧮 Calculators</span>
+        <span>🔑 Keys</span><span>🪖 Helmets</span><span>🍶 Bottles</span><span>🎒 Backpacks</span>
+        <span>💻 Laptops</span><span>🧳 Luggage</span><span>🧮 Calculators</span>
+      </div>
+    </div>
+
+    <!-- PROBLEM -->
+    <section class="section" id="problem">
+      <div class="wrap">
+        <div class="section-header">
+          <span class="tag">The Problem</span>
+          <h2 class="reveal">Losing essentials is common. <em>Returning them is broken.</em></h2>
+          <p class="big reveal"><span class="cnt" data-n="95">0</span>%<span class="est">Team estimate</span></p>
+          <p class="sub reveal">of lost items are simply left behind in cabs, metros, cafés and classrooms — where an honest finder would return them, if only there were a safe, effortless way.</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="card reveal"><span class="ic">🕵️</span><h3>The Privacy Dilemma</h3><p>A phone number or address on a sticker invites spam, scam calls and harassment — especially for students and women.</p></div>
+          <div class="card reveal"><span class="ic">💸</span><h3>Expensive &amp; Bulky Trackers</h3><p>Bluetooth/GPS trackers cost ₹1,000–₹3,500, need batteries, and can’t stick flat on bottles, calculators or notebooks.</p></div>
+          <div class="card reveal"><span class="ic">🤷</span><h3>High Friction for Finders</h3><p>A stranger holding an unmarked wallet or helmet has zero way to identify or reach the owner on the spot.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOLUTION -->
+    <section class="section" id="solution">
+      <div class="wrap">
+        <div class="section-header">
+          <span class="tag">The Solution</span>
+          <h2 class="reveal">Smart dual-tech tags for <em>instant, private</em> recovery.</h2>
+          <p class="sub reveal">Rugged zero-battery hardware plus an instant cloud relay — no app download for owner or finder.</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="card reveal"><span class="ic">📲</span><h3>Dual-Scan NFC + QR</h3><p>A waterproof QR paired with an NTAG213 NFC chip — works with any iPhone or Android camera or tap.</p></div>
+          <div class="card reveal"><span class="ic">🛡️</span><h3>100% Private Alerts</h3><p>Finders share a live GPS pin on WhatsApp or start a masked call/relay chat. Real numbers stay hidden.</p></div>
+          <div class="card reveal"><span class="ic">🔋</span><h3>Zero Maintenance</h3><p>Passive NFC and laser-etched QR work for years — no charging, pairing or dead-battery anxiety.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW -->
+    <section class="section" id="how">
+      <div class="wrap">
+        <div class="section-header">
+          <span class="tag">How It Works</span>
+          <h2 class="reveal">From lost to found in <em>under 30 seconds.</em></h2>
+        </div>
+        <div class="steps">
+          <div class="step reveal"><div><h3>Activate once (Owner)</h3><p>Scan the tag, enter the 6-digit PIN on the card, link your WhatsApp number — 20 seconds.</p></div></div>
+          <div class="step reveal"><div><h3>Tap or scan (Finder)</h3><p>NFC tap or QR scan opens a lightweight webpage in the browser. No app needed.</p></div></div>
+          <div class="step reveal"><div><h3>Share live GPS pin</h3><p>One tap on “Share Location” sends an exact Google Maps pin to the owner’s WhatsApp.</p></div></div>
+          <div class="step reveal"><div><h3>Connect privately</h3><p>“Lost Mode” shows custom instructions and masked calling coordinates pickup.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS preview -->
+    <section class="section" id="products">
+      <div class="wrap">
+        <div class="section-header" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem;max-width:none">
+          <div>
+            <span class="tag">Product Lineup</span>
+            <h2 class="reveal">Engineered for <em>every surface</em> &amp; daily carry.</h2>
+          </div>
+          <a class="btn o" href="shop.html">Browse all products →</a>
+        </div>
+        <div class="grid grid-3" id="home-products">
+          <!-- filled by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- MARKET -->
+    <section class="section" id="market">
+      <div class="wrap">
+        <div class="section-header">
+          <span class="tag">Market Opportunity</span>
+          <h2 class="reveal">A massive, high-frequency <em>everyday market.</em></h2>
+          <p class="sub reveal">350M+ urban commuters and students carry unprotected daily gear across India.</p>
+        </div>
+        <div class="funnel">
+          <div class="fb reveal" style="width:100%"><b><span class="cnt" data-n="550">0</span>M+</b>TAM — 250M+ students and 300M+ daily urban commuters<span class="est">Team est.</span></div>
+          <div class="fb reveal" style="width:82%"><b>~<span class="cnt" data-n="65">0</span>M</b>SAM — smartphone-connected urban households &amp; students<span class="est">Team est.</span></div>
+          <div class="fb reveal" style="width:62%"><b><span class="cnt" data-n="325000">0</span>+</b>SOM (Year 1–2) — 0.5% of SAM in packs sold<span class="est">Projection</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section" id="pricing">
+      <div class="wrap">
+        <div class="section-header">
+          <span class="tag">Pricing &amp; Unit Economics</span>
+          <h2 class="reveal">Strong margins from day one, <em>recurring upside.</em></h2>
+        </div>
+        <div class="grid grid-3">
+          <div class="card reveal">
+            <h3>Student Pack</h3>
+            <div class="price">₹249</div>
+            <p>2 Anti-Metal NFC+QR stickers + 4 waterproof QR stickers + 1 epoxy keychain.</p>
+            <p style="margin-top:0.75rem;color:var(--tg-muted);font-size:0.9rem">₹96 COGS → <b style="color:#fff">₹88 gross profit</b></p>
+            <a class="btn sm mt-6" href="product.html?id=student-pack">Add to cart</a>
+          </div>
+          <div class="card reveal">
+            <h3>Commuter &amp; Traveler Pro</h3>
+            <div class="price">₹499</div>
+            <p>4 Anti-Metal stickers + 2 epoxy NFC keychains + 1 silicone luggage tag.</p>
+            <p style="margin-top:0.75rem;color:var(--tg-muted);font-size:0.9rem">₹186 COGS → <b style="color:#fff">₹238 gross profit</b></p>
+            <a class="btn sm mt-6" href="product.html?id=commuter-pack">Add to cart</a>
+          </div>
+          <div class="card reveal">
+            <h3>Pro Plan</h3>
+            <div class="price">₹99/yr</div>
+            <p>WhatsApp alerts stay free for life. Pro unlocks masked voice calling, offline SMS and a family dashboard.</p>
+            <a class="btn sm o mt-6" href="product.html?id=pro-plan">Learn more</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GTM -->
+    <section class="section" id="gtm">
+      <div class="wrap">
+        <div class="section-header">
+          <span class="tag">Go-To-Market</span>
+          <h2 class="reveal">Three-pillar engine for <em>low-CAC growth.</em></h2>
+        </div>
+        <div class="tl">
+          <div class="reveal"><h3>Months 1–3 · Campus Ambassadors &amp; Viral Proof</h3><p>Student ambassadors across colleges, coaching hubs and cycling clubs, plus “Lost Wallet Recovery” social experiments on Reels and Shorts.</p></div>
+          <div class="reveal"><h3>Months 4–8 · B2B2C School &amp; Corporate</h3><p>Co-branded “Student Belonging Safety Kits” in school bundles; custom packs as corporate onboarding swag.</p></div>
+          <div class="reveal"><h3>Months 9–12 · Quick Commerce &amp; Travel</h3><p>Blinkit, Zepto and Swiggy Instamart for last-minute buyers packing before a flight, train or exam.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOAT -->
+    <section class="section" id="moat">
+      <div class="wrap">
+        <div class="section-header">
+          <span class="tag">Competition &amp; Moat</span>
+          <h2 class="reveal">Why we win — and <em>stay defensible.</em></h2>
+        </div>
+        <div class="sc reveal mb-4">
+          <table class="tbl">
+            <thead>
+              <tr><th></th><th>AirTag / JioTag</th><th>Name &amp; number sticker</th><th class="us">TagGuard</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Price</td><td>₹1,000–₹3,500</td><td>~₹50</td><td class="us">From ₹249 a pack</td></tr>
+              <tr><td>Battery</td><td>Needed</td><td>None</td><td class="us">None</td></tr>
+              <tr><td>Privacy</td><td>Good</td><td>Leaks number</td><td class="us">Masked calling</td></tr>
+              <tr><td>Sticks flat</td><td>No</td><td>Yes</td><td class="us">Yes</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid grid-3">
+          <div class="card reveal"><h3>Verified Trust Network</h3><p>A “Protected by TagGuard” badge reassures strangers that scanning is safe.</p></div>
+          <div class="card reveal"><h3>Telecom &amp; Compliance</h3><p>DLT-approved SMS, WhatsApp Business API and masked VOIP routing — a barrier for copycats.</p></div>
+          <div class="card reveal"><h3>Lifestyle Brand</h3><p>Limited drops — matte, neon, anime, sports — turn labels into collectibles.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ASK -->
+    <section class="section" id="ask">
+      <div class="wrap">
+        <div class="section-header">
+          <span class="tag">Roadmap &amp; The Ask</span>
+          <h2 class="reveal">Twelve months to <em>50,000+ protected items.</em></h2>
+        </div>
+        <div class="tl">
+          <div class="reveal"><h3>Q1 · Foundation</h3><p>Launch D2C store, fulfil the first 5,000 packs, onboard 25 campus ambassadors.</p></div>
+          <div class="reveal"><h3>Q2 · B2B2C Expansion</h3><p>Close 15+ school and corporate partnerships; launch the ₹99/year Pro masked-calling plan.</p></div>
+          <div class="reveal"><h3>Q3–Q4 · Scale</h3><p>Go live on Blinkit/Zepto, optimise ODM tooling to cut COGS by 45%, cross 50,000+ active protected items.</p></div>
+        </div>
+        <div class="ask reveal mt-8">
+          <h2>Help us bring <em>every lost thing</em> home.</h2>
+          <p class="sub" style="margin:1rem auto 0">Investment ask: [Amount] for [Equity %] — to be filled in for the live pitch.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="section" id="team">
+      <div class="wrap">
+        <div class="section-header">
+          <span class="tag">The Team</span>
+          <h2 class="reveal">Four students. <em>One mission.</em></h2>
+        </div>
+        <div class="grid grid-4">
+          <div class="card reveal"><div class="av">AJ</div><h3>Ayush Jha</h3></div>
+          <div class="card reveal"><div class="av">DS</div><h3>Dharwik Singh</h3></div>
+          <div class="card reveal"><div class="av">AK</div><h3>Ansh Kumar</h3></div>
+          <div class="card reveal"><div class="av">A</div><h3>Adwita</h3></div>
+        </div>
+        <p class="src">Market and loss figures are team estimates for pitch purposes. Verify and cite primary sources (census, AISHE, MoHUA, TRAI) before presenting.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>© 2026 TagGuard · Built by Ayush, Dharwik, Ansh &amp; Adwita</div>
+      <div class="footer-links">
+        <a href="shop.html">Shop</a>
+        <a href="cart.html">Cart</a>
+        <a href="#how">How it works</a>
+        <a href="#ask">The Ask</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat -->
+  <div id="cb">
+    <div id="cbw" role="dialog" aria-label="TagGuard Assistant">
+      <header>
+        <span>TagGuard Assistant</span>
+        <button type="button" id="cb-close" aria-label="Close" style="font-size:1.1rem;opacity:.7">✕</button>
+      </header>
+      <div id="cbm"></div>
+      <form id="cbf" onsubmit="return false">
+        <input id="cbi" placeholder="Ask about pricing, privacy…" autocomplete="off" aria-label="Message">
+        <button id="cbs" type="button">Send</button>
+      </form>
+    </div>
+    <button id="cbt" aria-label="Open chat">💬</button>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/products.js"></script>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+  <script>
+    // Close chat button
+    document.getElementById('cb-close')?.addEventListener('click', () => {
+      document.getElementById('cbw')?.classList.remove('on');
+    });
+
+    // Home product cards (first 3 packs)
+    document.addEventListener('DOMContentLoaded', async () => {
+      const host = document.getElementById('home-products');
+      if (!host) return;
+      try {
+        const products = await window.TGProducts.list();
+        const featured = products.filter(p => ['student-pack','commuter-pack','keychain'].includes(p.id));
+        host.innerHTML = (featured.length ? featured : products.slice(0, 3))
+          .map(p => window.TGProducts.renderCard(p)).join('');
+        host.querySelectorAll('[data-add]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            window.TGCart.add({
+              productId: btn.dataset.id,
+              variantId: btn.dataset.variant,
+              name: btn.dataset.name,
+              price: btn.dataset.price,
+              image: btn.dataset.image
+            });
+            window.TGToast('Added to cart', 'success');
+          });
+        });
+      } catch (e) {
+        host.innerHTML = '<p class="sub">Unable to load products. Open the <a href="shop.html">shop</a>.</p>';
+      }
+    });
+
+    // 3D model: try local GLB, else graceful fallback
+    (function () {
+      const mv = document.getElementById('mv');
+      if (!mv) return;
+      const src = 'assets/models/TagGuard_Keychain.glb';
+      mv.src = src;
+      mv.addEventListener('error', () => {
+        mv.outerHTML = '<div class="fallback-img" style="display:grid;place-items:center;height:100%;font-size:5rem;opacity:.4">🔑</div>';
+      });
+    })();
+  </script>
+</body>
+</html>

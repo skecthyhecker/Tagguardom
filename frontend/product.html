@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Product — TagGuard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div></div>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">TAG<b>GUARD</b></a>
+      <nav class="nav-links">
+        <a href="shop.html">Shop</a>
+        <a href="index.html#how">How it works</a>
+        <a href="index.html#ask">The Ask</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-btn" aria-label="Cart">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M6 6L5 3H2"/></svg>
+          <span class="cart-count" data-cart-count style="display:none">0</span>
+        </a>
+        <button class="nav-toggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap page-hero">
+      <nav class="breadcrumb"><a href="index.html">Home</a> · <a href="shop.html">Shop</a> · <span id="bc-name">Product</span></nav>
+    </div>
+
+    <section class="section" style="padding-top:0">
+      <div class="wrap pd-layout" id="pd-root">
+        <div class="pd-gallery skeleton" style="min-height:360px"></div>
+        <div>
+          <div class="skeleton" style="height:28px;width:40%;margin-bottom:1rem"></div>
+          <div class="skeleton" style="height:48px;width:80%;margin-bottom:1rem"></div>
+          <div class="skeleton" style="height:80px;width:100%"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>© 2026 TagGuard</div>
+      <div class="footer-links"><a href="shop.html">Shop</a><a href="cart.html">Cart</a></div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/products.js"></script>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const id = params.get('id') || 'student-pack';
+    let product = null;
+    let selectedVariant = null;
+
+    function render() {
+      if (!product) {
+        document.getElementById('pd-root').innerHTML =
+          '<div class="empty"><h3>Product not found</h3><p><a href="shop.html">Back to shop</a></p></div>';
+        return;
+      }
+      document.title = product.name + ' — TagGuard';
+      document.getElementById('bc-name').textContent = product.name;
+      selectedVariant = (product.variants && product.variants[0]) || { id: 'default', name: 'Default', price: product.price, stock: product.stock };
+
+      const features = (product.features || []).map(f => `<li>${f}</li>`).join('');
+      const variants = (product.variants || []).map(v =>
+        `<button type="button" class="variant-btn${v.id === selectedVariant.id ? ' active' : ''}" data-vid="${v.id}" data-price="${v.price}" data-name="${v.name}">${v.name}</button>`
+      ).join('');
+
+      const media = product.model
+        ? `<model-viewer src="${product.model}" alt="${product.name}" auto-rotate camera-controls shadow-intensity="1" exposure="1.1" style="width:100%;height:100%"></model-viewer>`
+        : (product.images && product.images[0]
+          ? `<img src="${product.images[0]}" alt="${product.name}">`
+          : `<div style="font-size:5rem;opacity:.35">🏷️</div>`);
+
+      document.getElementById('pd-root').innerHTML = `
+        <div class="pd-gallery">${media}</div>
+        <div>
+          ${product.badge ? `<span class="tag">${product.badge}</span>` : ''}
+          <h1 style="margin-top:0.75rem">${product.name}</h1>
+          <p class="sub">${product.longDescription || product.description}</p>
+          <div class="price" id="pd-price">${window.formatPrice(selectedVariant.price)}</div>
+          ${product.compareAtPrice ? `<div style="color:var(--tg-slate);text-decoration:line-through;margin-top:0.25rem">${window.formatPrice(product.compareAtPrice)}</div>` : ''}
+          <div class="variant-list" id="variant-list">${variants}</div>
+          <ul class="feature-list">${features}</ul>
+          <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1.5rem">
+            <button class="btn" id="add-btn">Add to cart</button>
+            <a class="btn o" href="cart.html">View cart</a>
+          </div>
+          <p style="margin-top:1rem;font-size:0.85rem;color:var(--tg-slate)">SKU: ${product.sku || '—'} · In stock</p>
+        </div>
+      `;
+
+      document.querySelectorAll('.variant-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.variant-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          selectedVariant = {
+            id: btn.dataset.vid,
+            name: btn.dataset.name,
+            price: Number(btn.dataset.price)
+          };
+          document.getElementById('pd-price').textContent = window.formatPrice(selectedVariant.price);
+        });
+      });
+
+      document.getElementById('add-btn').addEventListener('click', () => {
+        window.TGCart.add({
+          productId: product.id,
+          variantId: selectedVariant.id,
+          name: product.name + (selectedVariant.name && selectedVariant.name !== 'Standard' && selectedVariant.name !== 'Default' ? ` (${selectedVariant.name})` : ''),
+          price: selectedVariant.price,
+          image: (product.images && product.images[0]) || ''
+        });
+        window.TGToast('Added to cart', 'success');
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      product = await window.TGProducts.get(id);
+      render();
+    });
+  </script>
+</body>
+</html>

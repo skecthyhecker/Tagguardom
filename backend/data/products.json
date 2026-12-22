@@ -1,0 +1,301 @@
+[
+  {
+    "id": "sticker-pack",
+    "slug": "anti-metal-smart-stickers",
+    "name": "Anti-Metal Smart Stickers",
+    "tagline": "Ferrite-shielded NFC + laser QR that works on metal",
+    "description": "Ferrite-shielded NTAG213 inlay + UV-laminated waterproof 3M vinyl QR. Perfect for steel bottles, laptops, tablets, helmets and calculators where regular NFC fails.",
+    "longDescription": "Ordinary NFC tags die the moment you put them on metal. Our Anti-Metal stickers include a thin ferrite shield that isolates the NTAG213 chip from the metal surface so it still reads reliably. The face is UV-laminated waterproof vinyl with a crisp laser-etched QR code. Stick it, scan it, done \u2014 no batteries, no pairing, no app required for the finder.",
+    "price": 149,
+    "compareAtPrice": null,
+    "currency": "INR",
+    "category": "stickers",
+    "badge": "Best for metal",
+    "features": [
+      "Ferrite anti-metal shield",
+      "NTAG213 NFC chip",
+      "Waterproof UV laminate",
+      "Laser-etched permanent QR",
+      "3M adhesive, residue-free option"
+    ],
+    "specs": {
+      "Chip": "NTAG213",
+      "Read range": "Up to 4 cm",
+      "Size": "40 \u00d7 25 mm",
+      "Thickness": "0.9 mm including ferrite",
+      "Waterproof": "IP67 face"
+    },
+    "bestFor": [
+      "Steel bottles",
+      "Laptops",
+      "Helmets",
+      "Tablets",
+      "Calculators"
+    ],
+    "images": [
+      "/assets/images/sticker-front.svg"
+    ],
+    "model": null,
+    "stock": 500,
+    "sku": "TG-STK-AM-01",
+    "weightGrams": 8,
+    "variants": [
+      {
+        "id": "pack-2",
+        "name": "2-pack",
+        "price": 149,
+        "stock": 500
+      },
+      {
+        "id": "pack-5",
+        "name": "5-pack",
+        "price": 329,
+        "stock": 200
+      }
+    ]
+  },
+  {
+    "id": "keychain",
+    "slug": "epoxy-nfc-keychain",
+    "name": "Epoxy-Domed NFC Keychain",
+    "tagline": "Scratch-proof resin dome, serialized QR, zero battery",
+    "description": "Scratch-proof epoxy resin dome sealing an NFC chip and serialized QR core. Built for house, bike and car keys as well as backpacks and gym bags.",
+    "longDescription": "A premium circular keychain with a thick clear epoxy dome over a deep-navy face carrying a crisp white QR code and TagGuard branding. The back carries a molded NFC wave emblem and laser-etched serial. Stainless steel eyelet and split ring included. Designed to survive daily carry, keys jangling, and the occasional drop.",
+    "price": 199,
+    "compareAtPrice": 249,
+    "currency": "INR",
+    "category": "keychains",
+    "badge": "Most popular",
+    "features": [
+      "Clear epoxy resin dome",
+      "NTAG213 NFC + laser QR",
+      "Stainless split ring + eyelet",
+      "Serialized for activation",
+      "No battery ever"
+    ],
+    "specs": {
+      "Chip": "NTAG213",
+      "Diameter": "32 mm",
+      "Dome height": "3.5 mm",
+      "Ring": "Stainless steel 25 mm",
+      "Waterproof": "Fully sealed"
+    },
+    "bestFor": [
+      "House keys",
+      "Bike keys",
+      "Car keys",
+      "Backpacks",
+      "Gym bags"
+    ],
+    "images": [
+      "/assets/images/keychain-front.svg"
+    ],
+    "model": "/assets/models/TagGuard_Keychain.glb",
+    "stock": 320,
+    "sku": "TG-KEY-EP-01",
+    "weightGrams": 18,
+    "variants": [
+      {
+        "id": "classic-navy",
+        "name": "Classic Navy",
+        "price": 199,
+        "stock": 320
+      },
+      {
+        "id": "matte-black",
+        "name": "Matte Black",
+        "price": 219,
+        "stock": 80
+      }
+    ]
+  },
+  {
+    "id": "luggage",
+    "slug": "rugged-silicone-luggage-tag",
+    "name": "Rugged Silicone Luggage Tag",
+    "tagline": "Heat-resistant, heavy-duty loop, laser QR + NFC",
+    "description": "Heat-resistant silicone body with laser-etched QR, embedded NFC and a heavy-duty stainless aircraft-cable loop. Built for suitcases, camera bags and sports kits.",
+    "longDescription": "A thick soft-touch silicone tag with reinforced metal eyelet, braided stainless steel loop and threaded barrel clasp. Front face carries a large laser-etched QR and TagGuard branding; the reverse has a molded NFC contactless emblem and serial. Survives baggage handling, heat and rain.",
+    "price": 299,
+    "compareAtPrice": null,
+    "currency": "INR",
+    "category": "luggage",
+    "badge": "Travel ready",
+    "features": [
+      "Soft-touch silicone body",
+      "Stainless aircraft-cable loop",
+      "Threaded barrel clasp",
+      "Laser QR + NTAG213",
+      "Heat & water resistant"
+    ],
+    "specs": {
+      "Chip": "NTAG213",
+      "Body": "65 \u00d7 95 mm",
+      "Loop": "Stainless braided cable",
+      "Clasp": "Threaded barrel",
+      "Temp range": "-20 \u00b0C to 80 \u00b0C"
+    },
+    "bestFor": [
+      "Suitcases",
+      "Laptop sleeves",
+      "Camera bags",
+      "Sports kits",
+      "Duffels"
+    ],
+    "images": [
+      "/assets/images/luggage-front.svg"
+    ],
+    "model": "/assets/models/TagGuard_Luggage_Tag.glb",
+    "stock": 180,
+    "sku": "TG-LUG-SI-01",
+    "weightGrams": 42,
+    "variants": [
+      {
+        "id": "charcoal",
+        "name": "Charcoal",
+        "price": 299,
+        "stock": 180
+      },
+      {
+        "id": "teal",
+        "name": "Teal Accent",
+        "price": 319,
+        "stock": 60
+      }
+    ]
+  },
+  {
+    "id": "student-pack",
+    "slug": "student-pack",
+    "name": "Student Pack",
+    "tagline": "Everything a student needs to stop losing stuff",
+    "description": "2 Anti-Metal NFC+QR stickers + 4 waterproof QR stickers + 1 epoxy keychain. Ideal starter kit for campus life.",
+    "longDescription": "Our best-value entry pack. Protect a water bottle, laptop, calculator, notebook and your keys in one go. Includes activation cards and a quick-start guide. Perfect for school bulk orders and campus ambassadors.",
+    "price": 249,
+    "compareAtPrice": 347,
+    "currency": "INR",
+    "category": "packs",
+    "badge": "Best value",
+    "features": [
+      "2\u00d7 Anti-Metal stickers",
+      "4\u00d7 Waterproof QR stickers",
+      "1\u00d7 Epoxy NFC keychain",
+      "Activation cards included",
+      "School bulk pricing available"
+    ],
+    "specs": {
+      "Items": "7 tags total",
+      "COGS target": "\u20b996",
+      "Gross margin": "~35% at launch"
+    },
+    "bestFor": [
+      "Students",
+      "Campus ambassadors",
+      "School kits"
+    ],
+    "images": [
+      "/assets/images/student-pack.svg"
+    ],
+    "model": null,
+    "stock": 1000,
+    "sku": "TG-PACK-STU-01",
+    "weightGrams": 55,
+    "variants": [
+      {
+        "id": "standard",
+        "name": "Standard",
+        "price": 249,
+        "stock": 1000
+      }
+    ]
+  },
+  {
+    "id": "commuter-pack",
+    "slug": "commuter-traveler-pro-pack",
+    "name": "Commuter & Traveler Pro Pack",
+    "tagline": "Full daily-carry + travel protection",
+    "description": "4 Anti-Metal stickers + 2 epoxy NFC keychains + 1 silicone luggage tag. Built for people who move every day.",
+    "longDescription": "Cover every high-risk item in a typical urban or travel day: bottles, laptop, keys (house + bike), backpack, and suitcase. Higher margin pack designed for frequent travelers and daily metro/bus commuters.",
+    "price": 499,
+    "compareAtPrice": 745,
+    "currency": "INR",
+    "category": "packs",
+    "badge": "Pro",
+    "features": [
+      "4\u00d7 Anti-Metal stickers",
+      "2\u00d7 Epoxy NFC keychains",
+      "1\u00d7 Silicone luggage tag",
+      "Activation kit",
+      "Priority support"
+    ],
+    "specs": {
+      "Items": "7 premium tags",
+      "COGS target": "\u20b9186",
+      "Gross margin": "48%+ at launch"
+    },
+    "bestFor": [
+      "Commuters",
+      "Frequent travelers",
+      "Professionals"
+    ],
+    "images": [
+      "/assets/images/commuter-pack.svg"
+    ],
+    "model": null,
+    "stock": 400,
+    "sku": "TG-PACK-PRO-01",
+    "weightGrams": 110,
+    "variants": [
+      {
+        "id": "standard",
+        "name": "Standard",
+        "price": 499,
+        "stock": 400
+      }
+    ]
+  },
+  {
+    "id": "pro-plan",
+    "slug": "pro-plan-yearly",
+    "name": "TagGuard Pro (Yearly)",
+    "tagline": "Masked calling, offline SMS & family dashboard",
+    "description": "WhatsApp alerts and GPS pings stay free for life. Pro unlocks masked voice calling, offline SMS alerts and a shared family dashboard.",
+    "longDescription": "Core recovery (WhatsApp location share + browser page) is permanently free. The \u20b999/year Pro plan adds privacy-preserving voice relay (masked numbers), SMS fallback when WhatsApp is unavailable, and a simple family/shared-item dashboard so parents or roommates can manage multiple tags.",
+    "price": 99,
+    "compareAtPrice": null,
+    "currency": "INR",
+    "category": "subscription",
+    "badge": "Optional upgrade",
+    "features": [
+      "Masked voice calling",
+      "Offline SMS alerts",
+      "Family / shared dashboard",
+      "Priority recovery support",
+      "Core features remain free"
+    ],
+    "specs": {
+      "Billing": "Yearly",
+      "Core recovery": "Always free"
+    },
+    "bestFor": [
+      "Families",
+      "Shared items",
+      "Privacy-focused users"
+    ],
+    "images": [
+      "/assets/images/pro-plan.svg"
+    ],
+    "model": null,
+    "stock": 9999,
+    "sku": "TG-SUB-PRO-01",
+    "weightGrams": 0,
+    "variants": [
+      {
+        "id": "yearly",
+        "name": "1 Year",
+        "price": 99,
+        "stock": 9999
+      }
+    ]
+  }
+]

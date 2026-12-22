@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Checkout — TagGuard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div></div>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">TAG<b>GUARD</b></a>
+      <nav class="nav-links">
+        <a href="shop.html">Shop</a>
+        <a href="cart.html">Cart</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-btn" aria-label="Cart">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M6 6L5 3H2"/></svg>
+          <span class="cart-count" data-cart-count style="display:none">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap page-hero">
+      <nav class="breadcrumb"><a href="shop.html">Shop</a> · <a href="cart.html">Cart</a> · Checkout</nav>
+      <h1>Checkout</h1>
+      <p class="sub">Secure order — payment integration ready for production.</p>
+    </div>
+
+    <section class="section" style="padding-top:0">
+      <div class="wrap checkout-layout" id="checkout-root"></div>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    function renderSummary() {
+      const items = window.TGCart.getItems();
+      const sub = window.TGCart.getSubtotal();
+      const ship = window.TGCart.getShipping();
+      const total = window.TGCart.getTotal();
+      return `
+        <div class="cart-panel">
+          <h3>Order summary</h3>
+          ${items.map(i => `
+            <div style="display:flex;justify-content:space-between;gap:1rem;padding:0.5rem 0;border-bottom:1px solid var(--tg-border);font-size:0.9rem">
+              <span>${i.name} × ${i.quantity}</span>
+              <span>${window.formatPrice(i.price * i.quantity)}</span>
+            </div>
+          `).join('')}
+          <div class="cart-summary">
+            <div class="summary-row"><span>Subtotal</span><span>${window.formatPrice(sub)}</span></div>
+            <div class="summary-row"><span>Shipping</span><span>${ship === 0 ? 'Free' : window.formatPrice(ship)}</span></div>
+            <div class="summary-row total"><span>Total</span><span id="sum-total">${window.formatPrice(total)}</span></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      const items = window.TGCart.getItems();
+      const root = document.getElementById('checkout-root');
+      if (!items.length) {
+        root.innerHTML = `<div class="empty"><h3>Nothing to checkout</h3><a class="btn mt-6" href="shop.html">Shop now</a></div>`;
+        return;
+      }
+
+      root.innerHTML = `
+        <form id="checkout-form" class="cart-panel" novalidate>
+          <h3>Delivery details</h3>
+          <div class="form-grid two mt-6">
+            <div class="field"><label for="fullName">Full name *</label><input id="fullName" name="fullName" required autocomplete="name"></div>
+            <div class="field"><label for="phone">Phone *</label><input id="phone" name="phone" required type="tel" autocomplete="tel" placeholder="10-digit mobile"></div>
+          </div>
+          <div class="form-grid mt-6">
+            <div class="field"><label for="email">Email *</label><input id="email" name="email" required type="email" autocomplete="email"></div>
+          </div>
+          <div class="form-grid mt-6">
+            <div class="field"><label for="line1">Address line 1 *</label><input id="line1" name="line1" required autocomplete="address-line1"></div>
+            <div class="field"><label for="line2">Address line 2</label><input id="line2" name="line2" autocomplete="address-line2"></div>
+          </div>
+          <div class="form-grid two mt-6">
+            <div class="field"><label for="city">City *</label><input id="city" name="city" required autocomplete="address-level2"></div>
+            <div class="field"><label for="state">State *</label><input id="state" name="state" required autocomplete="address-level1"></div>
+          </div>
+          <div class="form-grid two mt-6">
+            <div class="field"><label for="pincode">PIN code *</label><input id="pincode" name="pincode" required pattern="\\d{6}" maxlength="6" inputmode="numeric"></div>
+            <div class="field"><label for="country">Country</label><input id="country" name="country" value="India" readonly></div>
+          </div>
+
+          <h3 class="mt-8">Payment method</h3>
+          <div class="pay-options mt-6">
+            <label class="pay-option"><input type="radio" name="paymentMethod" value="cod" checked> Cash on Delivery</label>
+            <label class="pay-option"><input type="radio" name="paymentMethod" value="upi"> UPI (demo)</label>
+            <label class="pay-option"><input type="radio" name="paymentMethod" value="card"> Card (demo)</label>
+          </div>
+          <p style="font-size:0.8rem;color:var(--tg-slate);margin-top:0.75rem">Card/UPI are simulated in this demo. Wire a real gateway (Razorpay/Stripe) on the server before production.</p>
+
+          <div class="field mt-6">
+            <label for="notes">Order notes (optional)</label>
+            <textarea id="notes" name="notes" rows="2" maxlength="500"></textarea>
+          </div>
+
+          <button type="submit" class="btn block mt-8" id="place-btn">Place order</button>
+        </form>
+        ${renderSummary()}
+      `;
+
+      document.getElementById('checkout-form').addEventListener('submit', onSubmit);
+    }
+
+    async function onSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const fd = new FormData(form);
+      const get = k => String(fd.get(k) || '').trim();
+
+      // Client-side validation
+      const required = ['fullName', 'phone', 'email', 'line1', 'city', 'state', 'pincode'];
+      let ok = true;
+      required.forEach(name => {
+        const field = form.querySelector(`[name="${name}"]`)?.closest('.field');
+        const val = get(name);
+        const invalid = !val || (name === 'pincode' && !/^\d{6}$/.test(val)) || (name === 'email' && !/.+@.+\..+/.test(val));
+        if (field) field.classList.toggle('invalid', invalid);
+        if (invalid) ok = false;
+      });
+      if (!ok) {
+        window.TGToast('Please fill all required fields correctly', 'error');
+        return;
+      }
+
+      const items = window.TGCart.getItems().map(i => ({
+        productId: i.productId,
+        variantId: i.variantId,
+        name: i.name,
+        price: i.price,
+        quantity: i.quantity
+      }));
+
+      const payload = {
+        items,
+        shippingAddress: {
+          fullName: get('fullName'),
+          phone: get('phone'),
+          email: get('email'),
+          line1: get('line1'),
+          line2: get('line2'),
+          city: get('city'),
+          state: get('state'),
+          pincode: get('pincode'),
+          country: get('country') || 'India'
+        },
+        paymentMethod: get('paymentMethod') || 'cod',
+        notes: get('notes'),
+        subtotal: window.TGCart.getSubtotal(),
+        shipping: window.TGCart.getShipping(),
+        total: window.TGCart.getTotal()
+      };
+
+      const btn = document.getElementById('place-btn');
+      btn.disabled = true;
+      btn.textContent = 'Placing order…';
+
+      try {
+        const res = await fetch(window.TG_CONFIG.API_BASE + '/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error || 'Order failed');
+        }
+        window.TGCart.clear();
+        location.href = 'order-confirmation.html?id=' + encodeURIComponent(data.order.id);
+      } catch (err) {
+        console.error(err);
+        // Offline / demo fallback: create a local order id
+        if (String(err.message).includes('Failed to fetch') || String(err.message).includes('Network')) {
+          const localId = 'TG-LOCAL-' + Date.now().toString(36).toUpperCase();
+          sessionStorage.setItem('tg_last_order', JSON.stringify({
+            id: localId,
+            ...payload,
+            status: 'confirmed',
+            createdAt: new Date().toISOString(),
+            offline: true
+          }));
+          window.TGCart.clear();
+          location.href = 'order-confirmation.html?id=' + encodeURIComponent(localId) + '&offline=1';
+          return;
+        }
+        window.TGToast(err.message || 'Could not place order', 'error');
+        btn.disabled = false;
+        btn.textContent = 'Place order';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', render);
+  </script>
+</body>
+</html>
